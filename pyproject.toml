@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detracker"
+version = "0.1.0"
+description = "Agnostic BLE tracker detector for Apple AirTag, Samsung SmartTag2, Tile, Chipolo and similar tags"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "DeTRACKER"}]
+keywords = ["bluetooth", "ble", "airtag", "tracker", "privacy"]
+dependencies = []
+
+[project.optional-dependencies]
+ble = ["bleak>=0.22.0"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+detracker = "detracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
